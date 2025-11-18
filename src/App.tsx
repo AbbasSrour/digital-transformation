@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Hero } from './components/Hero';
 import { Carousel } from './components/Carousel';
+import Hyperspeed, {hyperspeedPresets} from './components/Hyperspeed';
 import type { ThemeCardData } from './components/Card';
 
 // Mock Data
@@ -70,17 +71,21 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-white selection:bg-purple-500/30">
-      <Hero onGetData={scrollToData} />
+    <div className="min-h-screen text-white bg-black">
+      <Hyperspeed />
 
-      <div ref={dataSectionRef} className="min-h-screen flex flex-col items-center justify-center py-20 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] -z-10"></div>
+      <div className="relative z-10">
+        <Hero onGetData={scrollToData} />
 
-        <h2 className="text-4xl font-bold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-          The 5 Key Barriers
-        </h2>
+        <div ref={dataSectionRef} className="min-h-screen flex flex-col items-center justify-center py-20 relative">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-[#0f172a]/80 to-[#1e1b4b]/80 -z-10"></div>
 
-        <Carousel data={MOCK_DATA} />
+          <h2 className="text-4xl font-bold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+            The 5 Key Barriers
+          </h2>
+
+          <Carousel data={MOCK_DATA} />
+        </div>
       </div>
     </div>
   );
