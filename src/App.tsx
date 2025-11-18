@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Hero } from './components/Hero';
 import { Carousel } from './components/Carousel';
-import Hyperspeed, {hyperspeedPresets} from './components/Hyperspeed';
+import Hyperspeed from './components/Hyperspeed';
 import type { ThemeCardData } from './components/Card';
 
 // Mock Data
@@ -78,7 +78,11 @@ function App() {
         <Hero onGetData={scrollToData} />
 
         <div ref={dataSectionRef} className="min-h-screen flex flex-col items-center justify-center py-20 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-[#0f172a]/80 to-[#1e1b4b]/80 -z-10"></div>
+          {/* Background effects */}
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute top-1/4 left-1/4 w-[800px] h-[800px] bg-violet-500/5 rounded-full blur-[150px]"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-violet-400/5 rounded-full blur-[150px]"></div>
+          </div>
 
           <h2 className="text-4xl font-bold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
             The 5 Key Barriers

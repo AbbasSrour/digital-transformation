@@ -24,11 +24,11 @@ export const Carousel: React.FC<CarouselProps> = ({ data }) => {
 
     return (
         <div className="relative w-full max-w-5xl mx-auto py-12 px-4 min-h-[700px] flex items-center justify-center">
-            {/* Enhanced Navigation Buttons */}
+            {/* Navigation Buttons */}
             {!isFirstSlide && (
                 <button
                     onClick={prevSlide}
-                    className="absolute left-0 md:left-4 z-10 p-4 rounded-full bg-gradient-to-r from-purple-600/20 to-purple-500/20 hover:from-purple-600/40 hover:to-purple-500/40 backdrop-blur-md border border-white/20 transition-all duration-300 text-white glow-on-hover shadow-xl"
+                    className="absolute left-0 md:left-4 z-10 p-4 rounded-full bg-gray-800/40 hover:bg-gray-800/60 backdrop-blur-md border border-gray-700/50 hover:border-violet-500/50 transition-all duration-300 text-gray-300 hover:text-violet-400 shadow-xl"
                 >
                     <ChevronLeft className="w-7 h-7" />
                 </button>
@@ -37,14 +37,17 @@ export const Carousel: React.FC<CarouselProps> = ({ data }) => {
             {!isLastSlide && (
                 <button
                     onClick={nextSlide}
-                    className="absolute right-0 md:right-4 z-10 p-4 rounded-full bg-gradient-to-r from-cyan-600/20 to-cyan-500/20 hover:from-cyan-600/40 hover:to-cyan-500/40 backdrop-blur-md border border-white/20 transition-all duration-300 text-white glow-on-hover shadow-xl"
+                    className="absolute right-0 md:right-4 z-10 p-4 rounded-full bg-gray-800/40 hover:bg-gray-800/60 backdrop-blur-md border border-gray-700/50 hover:border-violet-500/50 transition-all duration-300 text-gray-300 hover:text-violet-400 shadow-xl"
                 >
                     <ChevronRight className="w-7 h-7" />
                 </button>
             )}
 
             {/* Cards Container */}
-            <div className="w-full flex justify-center items-center perspective-1000">
+            <div
+                key={activeIndex}
+                className="w-full flex justify-center items-center"
+            >
                 {activeIndex < data.length ? (
                     <Card data={data[activeIndex]} isActive={true} />
                 ) : (
@@ -52,14 +55,14 @@ export const Carousel: React.FC<CarouselProps> = ({ data }) => {
                 )}
             </div>
 
-            {/* Enhanced Pagination Indicators */}
+            {/* Pagination Indicators */}
             <div className="absolute bottom-0 left-0 right-0 flex justify-center gap-3 pb-4">
                 {Array.from({ length: totalSlides }).map((_, idx) => (
                     <button
                         key={idx}
                         onClick={() => setActiveIndex(idx)}
                         className={`h-2.5 rounded-full transition-all duration-500 ${idx === activeIndex
-                            ? 'bg-gradient-to-r from-purple-500 to-cyan-500 w-10 shadow-lg shadow-purple-500/50'
+                            ? 'bg-violet-500 w-10 shadow-lg shadow-violet-500/30'
                             : 'bg-gray-600/50 hover:bg-gray-500/70 w-2.5'
                             }`}
                     />
