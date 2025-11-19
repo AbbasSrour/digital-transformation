@@ -5,11 +5,18 @@ import { InsightCard } from './InsightCard';
 
 interface CarouselProps {
     data: ThemeCardData[];
+    summary: string;
 }
 
-export const Carousel: React.FC<CarouselProps> = ({ data }) => {
+export const Carousel: React.FC<CarouselProps> = ({ data, summary }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const totalSlides = data.length + 1; // +1 for Insight Card
+
+    // Calculate total responses by summing all answer counts
+    const totalResponses = data.reduce((total, theme) => {
+        const themeTotal = theme.answers.reduce((sum, answer) => sum + answer.count, 0);
+        return total + themeTotal;
+    }, 0);
 
     const nextSlide = () => {
         setActiveIndex((prev) => (prev + 1) % totalSlides);
@@ -51,7 +58,7 @@ export const Carousel: React.FC<CarouselProps> = ({ data }) => {
                 {activeIndex < data.length ? (
                     <Card data={data[activeIndex]} isActive={true} />
                 ) : (
-                    <InsightCard isActive={true} />
+                    <InsightCard isActive={true} summary={summary} totalResponses={totalResponses} />
                 )}
             </div>
 
